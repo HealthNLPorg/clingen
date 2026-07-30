@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clingen"
+version = "1.0.0"
+license = "Apache-2.0"
+authors = [
+    { name="BCH Health NLP Lab" },
+]
+description = "A pipeline for extracting clinical genomics information from clinical/patient notes using fine-tuned LLMs."
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+#    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pbj_langgraph",
+    "protobuf",
+    "torch",
+    "peft",
+    "bitsandbytes>=0.46.1",
+    "pandas>=2.0.0",
+    "datasets>=3.0.0",
+    "transformers>=4.0.0",
+]
+[project.urls]
+"Homepage" = "https://github.com/HealthNLPorg/clingen"
+"Bug Tracker" = "https://github.com/HealthNLPorg/clingen/issues"

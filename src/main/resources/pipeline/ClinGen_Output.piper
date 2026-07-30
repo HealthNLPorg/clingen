@@ -1,0 +1,19 @@
+//  This piper file just listens to a queue and saves cas information to output files.
+
+
+// Get cas from Artemis.
+reader PbjReceiver ReceiveQueue=writeOutputQ
+
+// Add clingen package so that ctakes can find AEs and writers.
+package org.healthnlp.clingen
+
+// Write json containing clingen relation discoveries.
+add ClinGenJsonFileWriter SubDirectory=json
+
+// You can change the file type for output tables to one of the following: BSV, CSV, TAB, or HTML.
+set TableType=HTML
+// Write table containing clingen mention discoveries.
+add ClinGenMentionFileWriter SubDirectory=mention
+
+// Perform steps to stop the pbj pipeline, including stopping the Artemis broker
+load PbjStopper
